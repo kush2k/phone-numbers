@@ -21,6 +21,11 @@ public class main
             conn = DriverManager.getConnection("jdbc:mysql://127.0.0.1:3306/tdp?","root","Dinokushal1!");
             System.out.println("1. Alter phone numbers\n2. View phone numbers\n3. Add phone numbers\n4. Exit");
             int input2 = obj2.nextInt();
+            if(input2 == 1)
+            {   System.out.println("Altering phone numbers...");
+                alter obj1 = new alter();
+                obj1.update();               
+            } 
             if(input2 == 4)
             {
 
@@ -36,17 +41,13 @@ public class main
             {           
              stmt = conn.createStatement();
              rs = stmt.executeQuery("SELECT * FROM contacts");
+ 
             while(rs.next())
             {
                 String data = rs.getString("Numbers");
                 System.out.println(data);
             }
-            }     
-            if(input2 == 1)
-            {
-                
-                
-            }      
+            }         
         }
         catch( Exception ex )
         {
